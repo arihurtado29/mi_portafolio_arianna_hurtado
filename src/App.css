@@ -1,184 +1,1540 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+/* =========================================
+   ENCABEZADO Y NAVEGACIÓN PRINCIPAL
+   ========================================= */
+header:not(.detalle_hero){
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: var(--color-cafe-oscuro);
+  border-bottom: 1px solid var(--color-borde);
 }
 
-.hero {
+.navbar {
   position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+  box-sizing: border-box;
+  width: min(1200px, calc(100% - 64px));
+  min-height: 88px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
 }
 
-#center {
+/* Firma visual del portafolio: monograma e identidad */
+.navbar_marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar_monograma {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-fondo);
+  border-radius: 50%;
+  color: var(--color-fondo);
+  font-family: var(--fuente-titulos);
+  font-size: 17px;
+  letter-spacing: -1px;
+}
+
+.navbar_nombre {
+  white-space: nowrap;
+  color: var(--color-fondo);
+  font-family: var(--fuente-titulos);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+/* Enlaces de navegación entre las secciones */
+.navbar_enlaces {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.navbar_enlaces a {
+  white-space: nowrap;
+  color: var(--color-fondo);
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navbar_enlaces a:hover {
+  color: var(--color-cafe);
+}
+
+.navbar_enlaces a:focus-visible,
+.navbar_marca:focus-visible,
+.navbar_boton:focus-visible {
+  outline: 2px solid var(--color-cafe);
+  outline-offset: 5px;
+}
+
+/* Botón hamburguesa: oculto en escritorio y visible en móvil */
+.navbar_boton {
+  display: none;
+}
+
+/* =========================================
+   PRESENTACIÓN PRINCIPAL (HERO)
+   ========================================= */
+
+/* Contenido de presentación y perfil profesional */
+   .hero {
+  width: min(1200px, calc(100% - 64px));
+  min-height: 660px;
+  margin: 0 auto;
+  padding: 76px 0;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 72px;
+}
+
+.hero_contenido {
+  max-width: 620px;
+}
+
+.hero_etiqueta {
+  margin-bottom: 24px;
+  color: var(--color-cafe);
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.hero_contenido h1 {
+  margin-bottom: 24px;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(48px, 5.3vw, 76px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -2px;
+}
+
+.hero_perfil {
+  margin-bottom: 18px;
+  color: var(--color-cafe);
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.hero_descripcion {
+  max-width: 560px;
+  margin-bottom: 30px;
+  color: var(--color-texto-secundario);
+  font-size: 17px;
+  line-height: 1.85;
+  text-align: justify;
+}
+
+/* Botones de acción del encabezado */
+.hero_acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero_boton-principal,
+.hero_boton-secundario {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  border: 1px solid var(--color-cafe);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.5;
+  transition:
+    background-color 0.2s ease;
+    color: 0.2s ease;
+}
+
+.hero_boton-principal {
+  color: var(--color-fondo);
+  background-color: var(--color-cafe);
+}
+
+.hero_boton-principal:hover {
+  background-color: var(--color-cafe-oscuro);
+}
+
+.hero_boton-secundario {
+  color: var(--color-cafe);
+  background-color: transparent;
+}
+
+.hero_boton-secundario:hover {
+  color: var(--color-fondo);
+  background-color: var(--color-cafe);
+}
+
+/* Espacio reservado para el retrato profesional */
+.hero_retrato {
+  width: 100%;
+  max-width: 390px;
+  justify-self: end;
+}
+
+.hero_retrato-marco {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-cafe);
+  text-align: center;
+  font-family: var(--fuente-titulos);
+  font-size: 20px;
+}
+
+.hero_retrato > p {
+  margin-top: 14px;
+  color: var(--color-texto-secundario);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   SECCIÓN SOBRE MÍ
+   ========================================= */
+
+/* Información personal, académica y profesional */
+.sobre_mi {
+  width: 100%;
+  padding: 100px max(32px, calc((100% - 1200px) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
+  align-items: start;
+  column-gap: 80px;
+  row-gap: 32px;
+  background-color: var(--color-fondo-secundario);
+}
+
+.sobre_mi-contenido {
+  min-width: 0;
+}
+
+.sobre_mi-etiqueta {
+  margin-bottom: 20px;
+  color: var(--color-cafe);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+}
+
+.sobre_mi-contenido h2 {
+  max-width: 600px;
+  margin-bottom: 28px;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.sobre_mi-contenido p {
+  text-align: justify;
+}
+
+.sobre_mi-contenido > p:not(.sobre_mi-etiqueta) {
+  max-width: 680px;
+  margin-bottom: 22px;
+  color: var(--color-texto);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.sobre_mi-contenido > p:last-child {
+  margin-bottom: 0;
+}
+
+.sobre_mi-destacado {
+  margin-top: 68px;
+  padding: 30px;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.sobre_mi-destacado:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-arena);
+  box-shadow: 0 8px 22px rgba(48, 39, 32, 0.08);
+}
+
+.sobre_mi-destacado-icono {
+  margin-bottom: 22px;
+  color: var(--color-cafe);
+  font-size: 32px;
+  line-height: 1.2; 
+}
+
+.sobre_mi-destacado h3 {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-cafe);
+  font-family: var(--fuente-titulos);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.sobre_mi-destacado p {
+  margin-bottom: 0;
+  color: var(--color-texto-secundario);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   PROYECTOS DESTACADOS — ANÁLISIS DE DATOS
+   ========================================= */
+
+/* Encabezado y descripción de la sección de proyectos */  
+.proyectos {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 100px max(32px, calc((100% - 1200px) / 2));
+  background-color: var(--color-fondo);
+}
+.proyectos_encabezado {
+  max-width: 100%;
+  margin-bottom: 48px;
+}
+
+.proyecto_etiqueta {
+  margin-bottom: 18px;
+  color: var(--color-cafe);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.proyectos_encabezado h2 {
+  margin: 0 0 22px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.proyecto_descripcion {
+  max-width: none;
+  margin: 0;
+  color: var(--color-texto-secundario);
+  font-size: 17px;
+  line-height: 1.85;
+  text-align: justify;
+}
+
+/* Distribución y estructura de las tarjetas de proyectos */
+.proyectos_lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.proyecto_tarjeta-principal {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: stretch;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.proyecto_tarjeta-principal:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-arena);
+  box-shadow: 0 8px 22px rgba(48, 39, 32, 0.08);
+}
+
+/* Imágenes de portada de los proyectos */
+.proyecto_imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 28px;
+  background-color: var(--color-fondo-secundario);
+}
+
+.proyecto_imagen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 420px;
+  object-fit: contain;
+}
+
+/* Información descriptiva de cada proyecto */
+.proyecto_contenido {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  align-items: flex-start;
+  min-width: 0;
+  padding: 44px 42px;
+  border-left: 1px solid var(--color-borde);
 }
 
-#next-steps {
+.proyecto_numero {
+  margin: 0 0 26px;
+  color: var(--color-cafe);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+}
+
+.proyecto_contenido h3 {
+  max-width: 520 px;
+  margin: 0 0 20px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(32px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.proyecto_contenido > p {
+  max-width: 500px;
+  margin: 0 0 28px;
+  color: var(--color-texto-secundario);
+  font-size: 16px;
+  line-height: 1.85;
+  text-align: justify;
+}
+
+/* Tecnologías y herramientas utilizadas en los proyectos */
+.proyecto_tecnologías {
   display: flex;
-  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 0 0 32px;
+}
+
+.proyecto_tecnologías span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-fondo);
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-texto);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+
+.proyecto_tecnologías span:hover {
+  background-color: var(--color-arena);
+}
+
+/* Enlaces y acciones disponibles en las tarjetas */
+.proyecto_enlace {
+  display: inline-block;
+  margin-top: auto;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--color-arena);
+  color: var(--color-cafe);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.proyecto_enlace:hover { 
+  color: var(--color-cafe-oscuro);
+  border-color: var(--color-cafe-oscuro);
+}
+
+.proyecto_tarjeta:not(.proyecto_tarjeta-principal) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.proyecto_tarjeta:not(.proyecto_tarjeta-principal):hover {
+  transform: translateY(-4px);
+  border-color: var(--color-arena);
+  box-shadow: 0 8px 22px rgba(48, 39, 32, 0.08);
+}
+
+.proyecto_tarjeta:not(.proyecto_tarjeta-principal) .proyecto_imagen {
+  height: 270px;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.proyecto_tarjeta:not(.proyecto_tarjeta-principal) .proyecto_imagen img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-height: none;
+  object-fit: contain;
+}
+
+.proyecto_datos {
+  display: flex;
+  gap: 24px;
+  margin: 18px 0;
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.proyecto_datos strong {
+  color: var(--color-cafe);
+  font-weight: 700;
+}
+.proyecto_acciones {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 20px;
+}
+
+/* =========================================
+   VISTA DE DETALLE DE PROYECTO
+   ========================================= */
+
+/* Fondo general y contenedor principal de la página */
+.detalle_proyecto {
+  width: 100%;
+  min-height: 100vh;
+  padding: 34px 5.5% 70px;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* Contenedor central */
+.detalle_contenedor {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Botón para regresar a la vista principal del portafolio */
+.detalle_volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  margin: 0 0 38px;
+  background: none;
+  border: none;
+  margin-bottom: 40px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.detalle_volver i {
+  color: var(--color-cafe);
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.detalle_volver:hover {
+  color: var(--color-arena);
+}
+
+.detalle_volver:hover i {
+  color: var(--color-cafe-oscuro);
+  transform: translateX(-3px);
+}
+
+/* Encabezado e información general del proyecto */
+.detalle_hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 65px;
+  width: 100%;
+  padding: 35px 0 55px;
+  background: transparent;
+  border: none;
+}
+
+/* Columna de texto */
+.detalle_hero_texto {
+  max-width: 620px;
+}
+
+.detalle_hero_texto .proyecto_numero {
+  margin-bottom: 22px;
+  color: var(--color-cafe);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.detalle_titulo {
+  max-width: 560px;
+  margin: 0 0 24px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(38px, 4.2vw, 57px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.detalle_subtitulo {
+  max-width: 570px;
+  margin: 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  line-height: 1.9;
+  text-align: justify;
+}
+
+/* Columna de imagen */
+.detalle_hero_imagen {
+  width: 100%;
+  min-height: 300px;
+  padding: 12px;
+  overflow: hidden;
+  background-color: var(--color-fondo-secundario);
+  border: 1px solid var(--color-borde);
+}
+
+.detalle_hero_imagen img {
+  display: block;
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Ficha técnica con información general del proyecto */
+.detalle_ficha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  width: 100%;
+  margin: 0 0 36px;
+  padding: 28px 0 12px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.detalle_ficha_item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0 24px;
+  border-right: 1px solid var(--color-borde);
+}
+
+.detalle_ficha_item:first-child {
+  padding-left: 0;
+}
+
+.detalle_ficha_item:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.detalle_ficha_icono {
+  color: var(--color-cafe);
+  font-size: 24px;
+  line-height: 1;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.detalle_ficha_etiqueta {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-texto);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.detalle_ficha_valor {
+  display: block;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-texto);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Tecnologías y herramientas utilizadas en el proyecto */
+.detalle_tecnologias {
+  width: 100%;
+  padding-bottom: 44px;
+  margin-bottom: 52px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.detalle_tecnologia_titulo {
+  display: block;
+  margin: 0 0 16px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-texto);
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.detalle_tecnologias_lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.detalle_tecnologias_lista span {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 20px !important;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-texto);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+
+.detalle_tecnologias_lista span:hover {
+  background-color: var(--color-arena);
+}
+
+/* Distribución del contexto y la metodología en dos columnas */
+.detalle_dos_columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 72px;
+  width: 100%;
+  margin: 15px 0 75px;
+  position: relative;
+}
+
+/* Línea vertical divisoria entre ambas columnas */
+.detalle_dos_columnas::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background-color: var(--color-borde);
+  transform: translateX(-50%);
+}
+
+.detalle_columna {
+  min-width: 0;
+}
+
+.detalle_linea_acento {
+  display: block;
+  width: 38px;
+  height: 2px;
+  margin-bottom: 14px;
+  background-color: var(--color-arena);
+}
+
+/* Título de ambas columnas */
+.detalle_columna h2 {
+  margin: 0 0 22px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Texto del contexto */
+.detalle_texto {
+  margin: 0;
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Lista de pasos de la metodología */
+.detalle_pasos_lista {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.detalle_paso_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Numeración */
+.detalle_paso_numero {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-cafe);
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Título en cada paso */
+.detalle_paso_item h3 {
+  margin: 0 0 5px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-texto);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Descripción de cada paso */
+.detalle_paso_item p {
+  margin: 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-texto);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  text-align: justify;
+}
+
+/* Tabla comparativa de resultados */
+.detalle_bloque {
+  width: 100%;
+  margin-bottom: 64px;
+}
+
+.detalle_bloque > h2 {
+  margin: 0 0 22px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* Contenedor con desplazamiento horizontal */
+.detalle_tabla_scroll {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+/* Tabla */
+.detalle_tabla {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
   text-align: left;
+  font-family: var(--fuente-texto);
+}
 
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
+/* Encabezados */
+.detalle_tabla thead {
+  background-color: var(--color-fondo-secundario);
+}
+
+.detalle_tabla th {
+  padding: 13px 16px;
+  color: var(--color-cafe-oscuro);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-borde);
+  border-right: 1px solid var(--color-borde);
+}
+.detalle_tabla th:last-child {
+  border-right: none;
+}
+
+.detalle_tabla td {
+  padding: 11px 16px;
+  color: var(--color-texto);
+  font-size: 13.5px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--color-borde);
+  border-right: 1px solid var(--color-borde);
+  vertical-align: middle;
+}
+
+.detalle_tabla td:last-child {
+  border-right: none;
+}
+
+.detalle_tabla tbody tr:hover {
+  background-color: rgb(182, 155, 125, 0.10);
+}
+
+/* Nota */
+.detalle_tabla_nota {
+  margin: 14px 0 0;
+  padding: 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* Galería de gráficas e imágenes del proyecto */
+.detalle_galeria_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* Tarjeta individual */
+.detalle_tarjeta_grafica {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.detalle_tarjeta_grafica:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(48, 39, 32, 0.08);
+}
+
+.detalle_tarjeta_grafica h3 {
+  margin: 0 0 14px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-texto);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Marco de la imagen */
+.detalle_grafica_marco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 195px;
+  margin-bottom: 14px;
+  padding: 6px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border-radius: 4px;
+}
+
+/* Imagen de la gráfica */
+.detalle_grafica_marco img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Descripción de la gráfica */
+.detalle_tarjeta_grafica figcaption {
+  margin: 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+/* Presentación de hallazgos y conclusiones del proyecto */
+.detalle_cierre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  width: 100%;
+  margin: 20px 0 75px;
+}
+
+.detalle_conclusiones {
+  flex: 1;
+  min-width: 0;
+  max-width: 780px;
+}
+
+.detalle_conclusiones h2 {
+  margin: 0 0 22px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* Lista de hallazgos */
+.detalle_lista_checks {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada hallazgo */
+.detalle_lista_checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0;
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.detalle_lista_checks i {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-cafe);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Botón de repositorio del proyecto */
+.detalle_boton_hithub {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 15px 30px;
+  background-color: var(--color-cafe-oscuro);
+  border: 1px solid var(--color-cafe-oscuro);
+  border-radius: 999px;
+  color: var(--color-fondo);
+  font-family: var(--color-texto);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.detalle_boton_hithub:hover {
+  background-color: transparent;
+  color: var(--color-cafe-oscuro);
+  transform: translateY(-3px);
+}
+
+.detalle_boton_hithub i {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE
+   Adaptaciones para dispositivos con pantallas pequeñas
+   ========================================= */
+@media (max-width: 760px) {
+  /* Ajustes de navegación para dispositivos móviles */
+  .navbar {
+    width: 100%;
+    min-height: 0;
+    padding: 14px 18px;
+    flex-wrap: wrap;
+    gap: 0;
   }
 
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
+  .navbar_marca {
+    gap: 10px;
+    min-width: 0;
   }
 
-  @media (max-width: 1024px) {
+  .navbar_monograma {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .navbar_nombre {
+    font-size: 16px;
+    white-space: normal;
+  }
+
+  .navbar_boton {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-fondo);
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .navbar_enlaces {
+    display: none;
+    width: 100%;
     flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 12px;
+    margin-top: 14px;
+    border-top: 1px solid var(--color-borde);
+  }
+
+  .navbar_enlaces.navbar_enlaces-abiertos {
+    display: flex;
+  }
+
+  .navbar_enlaces li {
+    width: 100%;
+  }
+
+  .navbar_enlaces a {
+    display: block;
+    padding: 12px 4px;
+    font-size: 15px;
+  }
+
+  .navbar_enlaces a:hover {
+    background-color: rgb(250, 247, 240, 0.06);
+  }
+
+
+
+  /* Hero - PRESENTACIÓN PRINCIPAL*/
+  
+  /* Adaptación de textos para mejorar la lectura en pantallas pequeñas */
+  .sobre_mi-contenido p,
+  .proyecto_descripcion,
+  .proyecto_contenido > p,
+  .detalle_subtitulo,
+  .detalle_texto,
+  .detalle_paso_item p {
+    text-align: left;
+  }
+
+  /* Adaptación de la presentación principal */
+  .hero {
+    width: calc(100% - 36px);
+    min-height: auto;
+    padding: 58px 0;
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .hero_contenido h1 {
+    font-size: clamp(44px, 10vw, 64px);
+  }
+
+  .hero_retrato {
+    width: min(100%, 250px);
+    justify-self: center;
+  }
+
+  .hero_retrato-marco {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .hero_retrato > p {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  .hero_etiqueta {
+    font-size: 12px;
+  }
+
+  .hero_perfil {
+    font-size: 16px;
+  }
+
+  .hero_descripcion {
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+  }
+
+  .hero_acciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    justify-items: stretch;
+  }
+
+  .hero_boton-principal,
+  .hero_boton-secundario {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
     text-align: center;
   }
-}
 
-#docs {
-  border-right: 1px solid var(--border);
 
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
+  /* Ajustes de la sección Sobre mí */
+  .sobre_mi {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 56px 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    overflow-wrap: break-word;
   }
 
-  a {
-    color: var(--text-h);
+  .sobre_mi-contenido {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .sobre_mi-contenido p {
+    text-align: justify;
+  }
+
+  .sobre_mi-etiqueta {
+    margin-bottom: 16px;
+    font-size: 11px;
+  }
+
+  .sobre_mi-contenido h2 {
+    max-width: 100%;
+    margin-bottom: 22px;
+    font-size: clamp(32px, 8vw, 40px);
+    line-height: 1.15;
+  }
+
+  .sobre_mi-contenido > p:not(.sobre_mi-etiqueta) {
+    max-width: 100%;
+    margin-bottom: 18px;
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+  }
+
+  .sobre_mi-destacado {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    overflow-wrap: break-word;
+  }
+
+  /* Adaptación de las tarjetas de proyectos */
+  .proyectos {
+    padding: 64px 20px;
+  }
+
+  .proyectos_encabezado {
+    margin-bottom: 32px;
+  }
+
+  .proyecto_etiqueta {
+    margin-bottom: 14px;
+    font-size: 11px;
+  }
+
+  .proyectos_encabezado h2 {
+    margin-bottom: 18px;
+    font-size: clamp(32px, 8vw, 40px);
+  }
+
+  .proyecto_descripcion {
     font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
+    line-height: 1.8;
+    text-align: justify;
+  }
+
+  .proyectos_lista {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .proyecto_tarjeta-principal {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .proyecto_imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 8px;
+    border-bottom: 1px solid var(--color-borde);
+    background-color: var(--color-fondo-secundario);
+  }
+
+  .proyecto_imagen img {
     display: flex;
-    padding: 6px 12px;
     align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
     justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .proyecto_contenido {
+    padding: 30px 26px;
+    border-left: none;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .proyecto_numero {
+    margin-bottom: 20px;
+    font-size: 11px;
   }
+
+  .proyecto_contenido > p {
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .proyecto_tecnologías span {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .proyecto_enlace {
+    font-size: 15px;
+  }
+
+  .proyecto_tarjeta:not(.proyecto_tarjeta-principal) {
+     padding: 0;
+  }
+
+  .proyecto_tarjeta:not(.proyecto_tarjeta-principal) .proyecto_imagen {
+    height: 210px;
+    padding: 14px;
+  }
+
+  .proyecto_datos {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  /* Ajustes de la vista de detalle del proyecto */
+  .detalle_proyecto {
+    padding: 24px 20px 56px;
+  }
+
+  .detalle_volver {
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  /* Hero en una sola columna, mostrando la imagen arriba o debajo con aire */
+  .detalle_hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 12px 0 36px;
+  }
+
+  .detalle_hero_texto .proyecto_numero {
+    margin-bottom: 14px;
+  }
+
+  .detalle_titulo {
+    margin-bottom: 16px;
+    font-size: clamp(32px, 8.5vw, 42px);
+    letter-spacing: -1px;
+  }
+
+  .detalle_subtitulo {
+    font-size: 15px;
+  }
+
+  .detalle_hero_imagen {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .detalle_hero_imagen img {
+    height: 220px;
+  }
+
+  /* Ficha técnica: 2 columnas en pantalla grande, 1 columna en móvil */
+  .detalle_ficha {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 28px;
+    padding: 22px 0;
+  }
+
+  .detalle_ficha_item {
+    padding: 0 0 16px;
+    border-right: none;
+    border-bottom:  1px solid var(--color-borde);
+  }
+
+  .detalle_ficha_item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  /* Tecnologías más compactas para que quepan 2 o 3 por fila */
+  .detalle_tecnologias {
+    padding-bottom: 32px;
+    margin-bottom: 36px;
+  }
+
+  .detalle_tecnologias_lista {
+    gap: 8px;
+  }
+
+  .detalle_tecnologias_lista span {
+    padding: 7px 14px !important;
+    font-size: 13px;
+  }
+
+  /* Contexto y Metodología apilados y sin línea vertical central */
+  .detalle_dos_columnas {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin: 10px 0 48px;
+  }
+
+  .detalle_dos_columnas::after {
+    display: none;
+  }
+
+  .detalle_columna h2,
+  .detalle_bloque > h2,
+  .detalle_conclusiones h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+  }
+
+  /* Tabla con aviso visual de scroll horizontal suave */
+  .detalle_bloque {
+    margin-bottom: 48px;
+  }
+
+  .detalle_tabla_scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Galería de gráficas en 1 columna cómoda */
+  .detalle_galeria_grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .detalle_tarjeta_grafica {
+    padding: 16px;
+  }
+
+  .detalle_grafica_marco {
+    min-height: 170px;
+  }
+
+  /* Cierre: Conclusiones arriba y botón de Github a ancho cómodo bajo */
+  .detalle_cierre {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    margin: 16px 0 40px;
+  }
+
+  .detalle_boton_hithub {
+    width: 100%;
+    margin-top: 4px;
+    padding: 15px 24px;
+  }
+  
 }

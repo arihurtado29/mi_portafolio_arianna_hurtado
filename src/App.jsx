@@ -1,120 +1,395 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
+import Navbar from './components/Navbar'
+import { useEffect, useState } from 'react'
+import { proyectosData } from './data/proyectosData'
+import { ProyectoDetalle } from './pages/ProyectoDetalle'
+
+/**
+ * Recupera el identificador del proyecto solicitado mediante el parámetro "proyecto" de la URL.
+ * Comprueba que el identificador exista en la base de datos antes de devolverlo, Si no existe, devuelve null.
+ * @returns {string|null} - Identificador del proyecto o null si no existe
+ */
+
+const obtenerProyectoDeURL = () => {
+  const parametros = new URLSearchParams(window.location.search)
+  const proyecto = parametros.get('proyecto')
+
+  if (proyecto && Object.prototype.hasOwnProperty.call(proyectosData, proyecto)) {
+    return proyecto
+  }
+
+  return null
+}
+
+/**
+ * Abre el detalle de un proyecto y actualiza la URL del navegador.
+ * Guarda el identificador del proyecto para permitir recuperar la vista al recargar la página.
+ * @param {string} idProyecto - Identificador del proyecto seleccionado
+ */
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Estado que identifica el proyecto activo. Recupera desde la URL el proyecto que se estaba consultando o utiliza null para mostrar la vista principal del portafolio
+  const [proyectoActivo, setProyectoActivo] = useState(obtenerProyectoDeURL)
 
+  // Abre el detalle de un proyecto y actualiza la URL del navegador.
+  // El identificador del proyecto se guarda como parámetro para permitir recuperar la vista cuando se recargue la aplicación
+  const abrirProyecto = (idProyecto) => {
+    const nuevaURL = new URL(window.location.href)
+
+    nuevaURL.searchParams.set('proyecto', idProyecto)
+
+    // Registra la navegación en el historial del navegador
+    window.history.pushState({}, '', nuevaURL)
+
+    // Actualiza el estado para mostrar el detalle seleccionado
+    setProyectoActivo(idProyecto)
+  }
+
+  // Cierra el detalle del proyecto y regresa a la vista principal. también elimina el parámetro del proyecto de la URL
+  const cerrarProyecto = () => {
+    const nuevaURL = new URL(window.location.href)
+
+    nuevaURL.searchParams.delete('proyecto')
+    // Registra el regreso a la página principal en el historial
+    window.history.pushState({}, '', nuevaURL)
+    // Restablece el estado para mostrar el portafolio completo
+    setProyectoActivo(null)
+  }
+
+  // Función para navegar desde el detalle de un proyecto hacia una sección del portafolio.
+  // Actualiza la URL para eliminar el proyecto activ y conservar la sección seleccionada
+  const navegarDesdeDetalle = (destino) => {
+    const nuevaURL = new URL(window.location.href);
+
+    // Elimina el identificador del proyecto y establece la sección de destino
+    nuevaURL.searchParams.delete('proyecto');
+    nuevaURL.hash = destino;
+
+    // Registra la navegación en el historia del navegador
+    window.history.pushState({}, '', nuevaURL);
+
+    // Cierra la vista de detalle y recupera a la página princial
+    setProyectoActivo(null);
+
+    // Espera a que React renderice nuevamente las secciones del portafolio
+    setTimeout(() => {
+      // Busca la sección solicitada y desplaza la página hasta ella
+      document.querySelector(destino)?.scrollIntoView({
+        behavior: 'smooth'
+      });
+    }, 100)
+  };
+
+  {/* Navbar con la misma apariencia que la página principal */}
+
+  // Si hay un proyecto seleccionado, renderiza únicamente su caso de estudio
+  if (proyectoActivo) {
+    return (
+      <>
+      {/* Navbar con la misma apariencia que la página principal*/}
+      <header>
+        <Navbar 
+        enDetalle={true}
+        onNavegarDesdeDetalle={navegarDesdeDetalle}/>
+      </header> 
+      
+      {/* Renderiza el detalle del proyecto seleccionado */}
+      <ProyectoDetalle
+        proyecto={proyectosData[proyectoActivo]}
+        onVolver={cerrarProyecto}
+      />
+      </> 
+    );
+  }
+
+  // Vista principal del portafolio
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <header>
+        <Navbar />
+      </header>
+      
+      <main>
+        {/* Presentación principal del portafolio */}
+        <section id='inicio' className='hero'>
+          <div className='hero_contenido'>
+            <p className='hero_etiqueta'>
+              ESTUDIANTE DE INGENIERÍA DE SOFTWARE
+            </p>
 
-      <div className="ticks"></div>
+            <h1>
+              Datos, ideas
+              <br />
+              y soluciones.
+            </h1>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            <p className='hero_perfil'>
+              Análisis de datos · Visualización · Machine Learning
+            </p>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+            <p className='hero_descripcion'>
+              Estudiante de Ingeniería de Software en la Universidad de Colima, con interés en el análisis de datos, la visualización y el Machine Learning. He desarrollado proyectos académicos de análisis exploratorio de datos y pronóstico de series temporales utilizando Python y herramientas de análisis y visualización.
+            </p>
+            
+            <div className='hero_acciones'>
+              <a className='hero_boton-principal' href='#proyectos'>
+                Ver proyectos
+              </a>
+
+              <a
+                className='hero_boton-secundario'
+                href='/documents/CV_Arianna_Hurtado.pdf'
+                target='_blank'
+                rel='noreferrer'
+              >
+                Ver CV ↗
+              </a>
+
+              <a
+                className='hero_boton-secundario'
+                href='/documents/CV_Arianna_Hurtado.pdf'
+                download={"CV_Arianna_Hurtado.pdf"}
+              >
+                Descargar CV ↓
+              </a>
+
+              <a
+                className='hero_boton-secundario'
+                href='https://github.com/arihurtado29'
+                target='_blank'
+                rel="noreferrer"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <div className='hero_retrato'>
+            <div className='hero_retrato-marco'>
+              <img
+                src='/images/Mi_fotografia.jpeg'
+                alt='Fotografía de Arianna Hurtado Ramos'
+              />
+            </div>
+            <p>Ingeniería de Software · Universidad de Colima</p>
+          </div>
+        </section>
+
+        {/* Información sobre mi formación e intereses profesionales */}
+        <section id='sobre_mi' className='sobre_mi'>
+          <div className='sobre_mi-contenido'>
+            <p className='sobre_mi-etiqueta'>UN POCO SOBRE MÍ</p>
+
+            <h2>Mi formación y mis intereses</h2>
+
+            <p>
+              Mi interés profesional está orientado al análisis de datos. A través de mis proyectos académicos, he trabajado en análisis exploratorio de datos, visualización, Machine Learning y pronóstico de series temporales.
+            </p>
+
+            <p>
+              A lo largo de mi formación, también he trabajado en proyectos de desarrollo web, aplicaciones móviles, bases de datos e Interacción Humano-Computadora. Estas experiencias me han permitido explorar distintas áreas de la Ingeniería de Software y complementar mi perfil con conocimientos de desarrollo y diseño de soluciones tecnológicas.
+            </p>
+          </div>
+
+          <div className='sobre_mi-destacado'>
+            <div className='sobre_mi-destacado-icono' aria-hidden='true'>
+              <i className='bi bi-graph-up'></i>
+            </div> 
+
+            <h3>Análisis de datos</h3>
+
+            <p>
+              Visualización · Machine Learning · Series temporales
+            </p>
+          </div>
+        </section>
+
+        {/* Proyectos destacados de análisis de datos */}
+        <section id='proyectos' className='proyectos'>
+          <div className='proyectos_encabezado'>
+            <p className='proyecto_etiqueta'>MIS PROYECTOS</p>
+            <h2>Proyectos de análisis de datos</h2>
+            <p className='proyecto_descripcion'>
+              Una selección de proyectos en los que exploro datos, comparo resultados y busco obtener información útil a partir de ellos.
+            </p>
+          </div> 
+
+          <div className='proyectos_lista'>
+            {/* Proyecto 1: Comparativa de modelos para el pronóstico de series temporales */}
+            <article className='proyecto_tarjeta proyecto_tarjeta-principal'>
+              <div className='proyecto_imagen'>
+                <img
+                src='/images/DeepLearning_Comparativa_Bitcoin.png'
+                alt='Comparativa de los pronósticos LSTM y Transformer frente a los valores reales del S&P 500'
+                />
+              </div>
+              
+              <div className='proyecto_contenido'>
+                <div className='proyecto_numero'>01 - MODELOS PREDICTIVOS</div>
+                <h3>Comparativa de Modelos para el Pronóstico de Series Temporales</h3>
+                <p>
+                  Evaluación comparativa interdominio de 6 modelos (Media Móvil, ARIMA, Prophet, LSTM, Transformer y Gemini 2.5 Flash) sobre 9 datasets de salud pública, finanzas y educación, integrando análisis de explicabilidad (XAI).
+                </p>
+
+                <div className='proyecto_datos'>
+                  <span><strong>6</strong> Modelos </span>
+                  <span><strong>9</strong> Datasets </span>
+                  <span><strong>3</strong> Ámbitos </span>
+                </div>  
+
+                <div className='proyecto_tecnologías'>
+                  <span>Python</span>
+                  <span>Media Móvil</span>
+                  <span>ARIMA</span>
+                  <span>Prophet</span>
+                  <span>LSTM</span>
+                  <span>Transformer</span>
+                  <span>Gemini</span>
+                </div>
+                
+                <div className='proyecto_acciones'>
+                  {/* Abre el detalle del proyecto y registra su identificador en la URL */}
+                  <a
+                    className='proyecto_enlace'
+                    href='?proyecto=series-temporales'
+                    onClick={(e) => {
+                      e.preventDefault();
+                      abrirProyecto('series-temporales');
+                    }}
+                  >
+                    Explorar proyecto ↗
+                  </a>
+
+                  <a
+                    className='proyecto_enlace'
+                    href='https://github.com/arihurtado29/comparativa-modelos-series-temporales'
+                    target='_blank'
+                    rel='noreferrer'
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            {/* Proyecto 2: Predicción de la progresión de la diabetes */}
+            <article className='proyecto_tarjeta'>
+              <div className='proyecto_imagen'>
+                <img 
+                 src='/images/grafica_diabetes.png'
+                 alt='Gráfica de regresión lineal sobre la relación entre edad y progresión de la diabetes'
+                 />
+              </div>
+
+              <div className='proyecto_contenido'>
+                <div className='proyecto_numero'>02 - MACHINE LEARNING</div>
+                <h3>Predicción de la Progresión de la Diabetes</h3>
+                <p>
+                  Modelo de regresión lineal desarrollado para analizar variables clínicas claves (BMI, presión arterial, glucosa, HDL y LDL) seleccionados mediante RFE y evaluar su relación con la progresión de la enfermedad.
+                </p> 
+
+                <div className='proyecto_tecnologías'>
+                  <span>Python</span>
+                  <span>Scikit-learn</span>
+                  <span>Pandas</span>
+                  <span>RFE</span>
+                </div>
+                
+                <div className='proyecto_acciones'>
+                  <a
+                    className='proyecto_enlace'
+                    href='#detalle-diabetes'
+                  >
+                    Explorar proyecto ↗
+                  </a>
+
+                  <a
+                    className='proyecto_enlace'
+                    href=''
+                    target='_blank'
+                    rel='noreferrer'
+                  >
+                    GitHub ↗
+                  </a>
+                 </div> 
+                </div>
+            </article>
+
+            {/* Proyecto 3: Análisis de sentimientos sobre el impacto del COVID-19 */}
+            <article className='proyecto_tarjeta'>
+              <div className='proyecto_imagen'>
+                <img 
+                 src='/images/grafica_covid-19.png'
+                 alt='Distribucción porcentual de sentimientos y molestias experimentadas durante la pandemia por COVID-19'
+                 />
+              </div>
+
+              <div className='proyecto_contenido'>
+                <div className='proyecto_numero'>03 - ANÁLISIS EXPLORATORIO</div>
+                <h3>Análisis de Sentimientos sobre el Impacto del COVID-19</h3>
+                <p>
+                  Análisis exporatorio de datos realizado sobre una encuesta de 200 respuestas para identificar tendencias en la percepción y el impacto emocional durante la pandemia, utilizando tablas de frecuencias, escala de Likert y visualizaciones.
+                </p> 
+
+                <div className='proyecto_tecnologías'>
+                  <span>Python</span>
+                  <span>Pandas</span>
+                  <span>Matplotlib</span>
+                  <span>Escalas de Likert</span>
+                </div>
+                
+                <div className='proyecto_acciones'>
+                  <a
+                    className='proyecto_enlace'
+                    href='#detalle-diabetes'
+                  >
+                    Explorar proyecto ↗
+                  </a>
+
+                  <a
+                    className='proyecto_enlace'
+                    href=''
+                    target='_blank'
+                    rel='noreferrer'
+                  >
+                    GitHub ↗
+                  </a>
+                 </div> 
+                </div>
+            </article>
+          </div>
+        </section>
+
+        {/* Proyectos complementarios de Ingeniería de Software */}
+        <section id='otros_proyectos'>
+          {/*Proyectos de Ingeniería de Software*/}
+        </section>
+
+        {/* Logro destacado en Interacción Humano-Computadora */}
+        <section id='logro'>
+          {/*Logro destacado de Interacción Humano-Computadora */}
+        </section>
+
+        {/* Habilidades técnicas y profesionales */}
+        <section id='habilidades'>
+          {/* Habilidades*/}
+        </section>
+
+        {/* Formación académica y certificaciones */}
+        <section id='educacion'>
+          {/* Educación y certificaciones*/}
+        </section>
+
+        {/* Información de contacto */}
+        <section id='contacto'>
+          {/* Información de contacto*/}
+        </section> 
+      </main>
+
+      {/* Pie de página del portafolio */}
+      <footer>
+        {/* Pie de página*/}
+      </footer>
     </>
   )
 }
