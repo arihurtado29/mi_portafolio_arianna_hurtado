@@ -285,7 +285,7 @@ function App() {
                 <div className='proyecto_numero'>02 - MACHINE LEARNING</div>
                 <h3>Predicción de la Progresión de la Diabetes</h3>
                 <p>
-                  Modelo de regresión lineal desarrollado para analizar variables clínicas claves (BMI, presión arterial, glucosa, HDL y LDL) seleccionados mediante RFE y evaluar su relación con la progresión de la enfermedad.
+                  Modelo de regresión lineal para analizar la progresión de la diabetes mediante variables clínicas. Se comparó un modelo basado en la edad con otro que incorporó cinco características seleccionadas mediante RFE (BMI, BP, S1, S2 y S5).
                 </p> 
 
                 <div className='proyecto_tecnologías'>
@@ -296,16 +296,21 @@ function App() {
                 </div>
                 
                 <div className='proyecto_acciones'>
+                  {/* Abre el detalle del proyecto y registra su identificador en la URL */}
                   <a
                     className='proyecto_enlace'
-                    href='#detalle-diabetes'
+                    href='?proyecto=prediccion-diabetes'
+                    onClick={(e) => {
+                      e.preventDefault();
+                      abrirProyecto('prediccion-diabetes');
+                    }}
                   >
                     Explorar proyecto ↗
                   </a>
 
                   <a
                     className='proyecto_enlace'
-                    href=''
+                    href='https://github.com/arihurtado29/prediccion-progresion-diabetes'
                     target='_blank'
                     rel='noreferrer'
                   >
@@ -339,16 +344,21 @@ function App() {
                 </div>
                 
                 <div className='proyecto_acciones'>
+                  {/* Abre el detalle del proyecto y registra su identificador en la URL */}
                   <a
                     className='proyecto_enlace'
-                    href='#detalle-diabetes'
+                    href='?proyecto=impacto-covid19'
+                    onClick={(e) => {
+                      e.preventDefault();
+                      abrirProyecto('impacto-covid19');
+                    }}
                   >
                     Explorar proyecto ↗
                   </a>
 
                   <a
                     className='proyecto_enlace'
-                    href=''
+                    href='https://github.com/arihurtado29/analisis-sentimientos-covid19'
                     target='_blank'
                     rel='noreferrer'
                   >
