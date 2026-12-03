@@ -1,7 +1,7 @@
 /* =========================================
    ENCABEZADO Y NAVEGACIÓN PRINCIPAL
    ========================================= */
-header:not(.detalle_hero){
+header:not(.detalle_hero):not(.detalle_software_hero){
   position: sticky;
   top: 0;
   z-index: 100;
@@ -558,40 +558,7 @@ header:not(.detalle_hero){
   margin: 0 auto;
 }
 
-/* Botón para regresar a la vista principal del portafolio */
-.detalle_volver {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 0;
-  margin: 0 0 38px;
-  background: none;
-  border: none;
-  margin-bottom: 40px;
-  color: var(--color-cafe-oscuro);
-  font-family: var(--fuente-texto);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.5;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
 
-.detalle_volver i {
-  color: var(--color-cafe);
-  font-size: 16px;
-  line-height: 1;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.detalle_volver:hover {
-  color: var(--color-arena);
-}
-
-.detalle_volver:hover i {
-  color: var(--color-cafe-oscuro);
-  transform: translateX(-3px);
-}
 
 /* Encabezado e información general del proyecto */
 .detalle_hero {
@@ -1103,6 +1070,808 @@ header:not(.detalle_hero){
   line-height: 1;
 }
 
+/* ========================================
+   OTROS PROYECTOS — INGENIERÍA DE SOFTWARE
+======================================== */
+.otros_proyectos {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 100px max(32px, calc((100% - 1200px) / 2));
+  background-color: var(--color-fondo-secundario);
+}
+
+/* Encabezado de la sección */
+.otros_proyectos_encabezado {
+  width: 100%;
+  max-width: none;
+  margin-bottom: 55px;
+}
+
+.otros_proyectos_etiqueta {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--color-cafe);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+}
+
+.otros_proyectos_encabezado h2 {
+  margin: 0 0 22px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(36px, 4.5vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.otros_proyectos_encabezado p {
+  width: 100%;
+  max-width: none;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* Distribucuón de las tarjetas */
+.otros_proyectos_lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* Estructura general de cada tarjeta */
+.otro_proyecto_tarjeta {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background-color: var(--color-fondo);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.otro_proyecto_tarjeta:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-arena);
+  box-shadow: 0 8px 22px rgba(48, 39, 32, 0.08);
+}
+
+/* Tarjeta principal */
+.otro_proyecto_principal {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Imagen de portada */
+.otro_proyecto_imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background-color: #F1EBE1;
+}
+
+.otro_proyecto_imagen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Contenido de la tarjeta */
+.otro_proyecto_contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: 30px 36px;
+  border-left: none;
+  border-top: 1px solid var(--color-borde);
+}
+
+/* Categoría del proyecto */
+.otro_proyecto_categoria {
+  margin-bottom: 12px;
+  color: var(--color-cafe);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  line-height: 1.6;
+}
+
+/* Nombre del proyecto */
+.otro_proyecto_contenido h3 {
+  margin: 0 0 18px;
+  color: var(--color-cafe-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(32px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Enlace para consultar el proyecto */
+.otro_proyecto_enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Estilo individual para cada botón/enlace */
+.otro_proyecto_enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-arena);
+  color: var(--color-cafe);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    gap 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.otro_proyecto_enlace:hover {
+  gap: 14px;
+  color: var(--color-cafe-oscuro);
+  border-color: var(--color-cafe-oscuro);
+}
+
+
+/* =========================================
+   DETALLE DE PROYECTOS — INGENIERÍA DE SOFTWARE
+   ========================================= */
+
+/* Contenedor general */
+.detalle_software {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 5.5% 80px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+.detalle_software_contenedor {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* Botón para regresar */
+.detalle_software_volver,
+.detalle_volver  {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    margin: 0 0 35px;
+    border: 1px solid var(--color-borde);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.detalle_software_volver i,
+.detalle_volver i {
+    color: var(--color-cafe);
+    font-size: 15px;
+    transition: transform 0.25s ease;
+}
+
+.detalle_software_volver:hover,
+.detalle_volver:hover {
+    background-color: var(--color-fondo-secundario);
+    border-color: var(--color-arena);
+}
+
+.detalle_software_volver:hover i,
+.detalle_volver:hover i  {
+    transform: translateX(-4px);
+}
+
+/* Portada */
+.detalle_software_hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(30px, 4vw, 60px);
+    width: 100%;
+    padding: 35px 0 55px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+/* Información de portada */
+.detalle_software_hero_texto {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Número del proyecto */
+.detalle_software_numero {
+    margin: 0;
+    color: var(--color-cafe);
+    font-family: var(--fuente-texto);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    line-height: 1.6;
+}
+
+/* Categoría */
+.detalle_software_categoria {
+    margin: 0;
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-texto);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+/* Título */
+.detalle_software_hero_texto h1 {
+    grid-column: 1 / -1;
+    max-width: 600px;
+    margin: 0;
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: clamp(40px, 4.5vw, 64px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+}
+
+/* Imagen principal de portada */
+.detalle_software_hero_imagen {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 10;
+    max-height: 480px;
+    min-height: 300px;
+    margin: 0;
+    padding: 15px;
+    overflow: hidden;
+    background-color: transparent;
+}
+
+/* Elemento decorativo detrás  */
+.detalle_software_hero_imagen::before {
+    content: "";
+    position: absolute;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--color-arena);
+    opacity: 0.25;
+}
+
+.detalle_software_hero_imagen img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Descripción general */
+.detalle_software_descripcion {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 540px;
+    margin: 0;
+    padding: 0;
+}
+
+.detalle_software_descripcion p {
+    width: 100%;
+    margin: 0;
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Galerías */
+
+/* Contenedor de todas las galerías */
+.detalle_software_galerias {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Estructura general de cada galería */
+.detalle_software_galeria {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas:
+        "titulo titulo"
+        "descripcion descripcion"
+        "informacion visual"
+        ". controles";
+    align-items: center;
+    column-gap: clamp(30px, 5vw, 75px);
+    row-gap: 18px;
+    width: 100%;
+    padding: 55px 0;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+/* Título de la galería */
+.detalle_software_galeria h2 {
+    grid-area: titulo;
+    margin: 0;
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: clamp(30px, 3.2vw, 43px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+/* Descripción de la galería */
+.detalle_software_galeria_descripcion {
+    grid-area: descripcion;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 18px;
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Marco visual */
+.detalle_software_marco {
+    grid-area: visual;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 340px;
+    padding: 25px;
+    background-color: var(--color-fondo-secundario);
+    border-radius: 3px;
+}
+
+/* Información de la captura activa */
+.detalle_software_imagen_info {
+    grid-area: informacion;
+    width: 100%;
+    max-width: 430px;
+    margin-top: 5px;
+}
+
+.detalle_software_imagen_info h3 {
+    margin: 0 0 10px;
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.detalle_software_imagen_info p {
+    margin: 0;
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-texto);
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Marco de computadora */
+.detalle_software_monitor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 760px;
+}
+
+.detalle_software_monitor_pantalla {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: 10px;
+    overflow: hidden;
+    border: 7px solid #292521;
+    border-bottom-width: 12px;
+    border-radius: 12px 12px 5px 5px;
+    background-color: #292521;
+}
+
+.detalle_software_monitor_pantalla img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center;
+    background-color: var(--color-fondo);
+}
+
+/* Base del monitor */
+.detalle_software_monitor_base {
+    width: 35%;
+    height: 15px;
+    background: linear-gradient(
+        to bottom,
+        #D6D0C8,
+        #A8A198
+    );
+    border-radius: 0 0 5px 5px;
+}
+
+.detalle_software_monitor_base::after {
+    content: "";
+    display: block;
+    width: 145%;
+    height: 5px;
+    margin-left: -22.5%;
+    margin-top: 15px;
+    background: linear-gradient(
+        to bottom,
+        #BDB6AD,
+        #8E877E
+    );
+    border-radius: 2px 2px 8px 8px;
+}
+
+/* Marco de teléfono */
+.detalle_software_marco_mobile {
+    background-color: var(--color-fondo-secundario);
+}
+
+.detalle_software_telefono {
+    width: clamp(145px, 20vw, 220px);
+    aspect-ratio: 9 / 19;
+    padding: 7px;
+    overflow: hidden;
+    border: 5px solid #292521;
+    border-radius: 30px;
+    background-color: #292521;
+    box-shadow: 0 8px 20px rgba(48, 39, 32, 0.12);
+}
+
+.detalle_software_telefono_pantalla {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: var(--color-fondo);
+}
+
+.detalle_software_telefono_pantalla img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Galería Móvil: Distribución invertida */
+.detalle_software_galeria_mobile {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+        "titulo titulo"
+        "descripcion descripcion"
+        "visual informacion"
+        "controles controles";
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 18px;
+}
+
+/* Marco del teléfono */
+.detalle_software_telefono {
+    width: clamp(110px, 30vw, 160px);
+    aspect-ratio: 9 / 19;
+    padding: 6px;
+    border: 4px solid #292521;
+    border-radius: 25px;
+}
+
+/* Pantalla del teléfono */
+.detalle_software_telefono_pantalla {
+    border-radius: 18px;
+}
+
+/* Controles de navegación */
+.detalle_software_controles {
+    grid-area: controles;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.detalle_software_flecha {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--color-cafe);
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--color-cafe-oscuro);
+    font-size: 16px;
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.detalle_software_flecha:hover {
+    background-color: var(--color-cafe);
+    color: var(--color-fondo);
+    transform: scale(1.05);
+}
+
+.detalle_software_indicador {
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-texto);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Tecnologías y herramientas del proyecto */
+.detalle_software_recursos {
+    width: 100%;
+    margin: 55px 0 65px;
+    padding: 38px 0;
+    border-top: 1px solid var(--color-borde);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+/* Encabezado de la sección */
+.detalle_software_recursos_encabezado {
+    margin-bottom: 28px;
+}
+
+.detalle_software_recursos_encabezado h2 {
+    margin: 0 0 22px;
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+/* Distribución de tecnologías y herramientas */
+.detalle_software_recursos_lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 28px;
+    width: 100%;
+}
+
+/* Cada grupo de recursos */
+.detalle_software_recurso {
+    min-width: 0;
+}
+
+.detalle_software_recurso h3 {
+    margin: 0 0 16px;
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-texto);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Etiquetas de tecnologías y herramientas */
+.detalle_software_recurso_items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.detalle_software_recurso_items span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--color-fondo-secundario);
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-texto);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: background-color 0.25s ease;
+}
+
+.detalle_software_recurso_items span:hover {
+    background-color: var(--color-arena);
+}
+
+/* Aspectos */
+.detalle_software_accesibilidad {
+    width: 100%;
+    margin: 0 0 65px;
+    padding-bottom: 55px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+/* Encabezado */
+.detalle_software_accesibilidad_encabezado {
+    margin-bottom: 28px;
+}
+
+.detalle_software_accesibilidad_encabezado h2 {
+    margin: 0 0 22px;
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+/* Datos generales de la evaluación */
+.detalle_software_accesibilidad_resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.detalle_software_accesibilidad_resumen > div {
+    padding: 20px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    background-color: var(--color-fondo-secundario);
+}
+
+.detalle_software_accesibilidad_resumen span {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-texto);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+.detalle_software_accesibilidad_resumen strong {
+    display: block;
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Aspectos evaluados */
+.detalle_software_accesibilidad_lista {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.detalle_software_accesibilidad_lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
+    font-size: 14.5px;
+    line-height: 1.65;
+}
+
+.detalle_software_accesibilidad_lista i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--color-cafe);
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* Enlaces */
+.detalle_software_enlaces {
+    width: 100%;
+    margin: 55px 0 15px;
+    padding-top: 35px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.detalle_software_enlaces h2 {
+    margin: 0 0 25px;
+    color: var(--color-cafe-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.detalle_software_enlaces_lista {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 30px;
+}
+
+.detalle_software_enlaces_lista a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 1px solid var(--color-cafe-oscuro);
+    border-radius: 999px;
+    background-color: var(--color-cafe-oscuro);
+    color: var(--color-fondo);
+    font-family: var(--fuente-texto);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.detalle_software_enlaces_lista a:hover {
+    background-color: transparent;
+    color: var(--color-cafe-oscuro);
+    transform: translateY(-3px);
+}
+
+.detalle_software_enlaces_lista a i {
+    font-size: 16px;
+    line-height: 1;
+}
+
+
 /* =========================================
    DISEÑO RESPONSIVE
    Adaptaciones para dispositivos con pantallas pequeñas
@@ -1536,5 +2305,221 @@ header:not(.detalle_hero){
     margin-top: 4px;
     padding: 15px 24px;
   }
+
+  /* =========================================
+   OTROS PROYECTOS — INGENIERÍA DE SOFTWARE
+   ========================================= */
+
+  .otros_proyectos {
+    padding: 65px 20px;
+}
+
+  .otros_proyectos_encabezado {
+    margin-bottom: 35px;
+  }
+
+  .otros_proyectos_etiqueta {
+    margin-bottom: 14px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .otros_proyectos_encabezado h2 {
+    margin-bottom: 18px;
+    font-size: clamp(32px, 8vw, 40px);
+    line-height: 1.15;
+  }
+
+  .otros_proyectos_encabezado p {
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: left;
+  }
+
+  .otros_proyectos_lista {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .otro_proyecto_principal {
+    grid-column: auto;
+  }
+
+  .otro_proyecto_imagen {
+    width: 100%;
+    height: 210px;
+    padding: 10px;
+    overflow: hidden;
+  }
+
+  .otro_proyecto_imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .otro_proyecto_contenido {
+    padding: 25px 22px;
+  }
+
+  .otro_proyecto_categoria {
+    margin-bottom: 10px;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+  }
+
+  .otro_proyecto_contenido h3 {
+    margin-bottom: 18px;
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .otro_proyecto_enlaces {
+    gap: 18px 24px;
+  }
+
+  .otro_proyecto_enlace {
+    min-height: 36px;
+    font-size: 14px;
+  }
+
+  /* =========================================
+   DETALLE DE PROYECTOS — INGENIERÍA DE SOFTWARE
+   ========================================= */
+
+  .detalle_software {
+    padding: 20px 6% 50px;
+  }
+
+  .detalle_software_volver {
+    margin-bottom: 25px;
+    padding: 7px 13px;
+    font-size: 12px;
+  }
   
+  /* Portada del detalle de Software Engineering */
+  .detalle_software_hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 10px 0 35px;
+  }
+
+  .detalle_software_hero_texto {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 16px;
+  }
+
+  .detalle_software_numero,
+  .detalle_software_categoria {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+
+  .detalle_software_categoria {
+    overflow-wrap: anywhere;
+  }
+
+  .detalle_software_hero_texto h1 {
+    grid-column: 1 / -1;
+    font-size: clamp(36px, 10vw, 49px);
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+
+  .detalle_software_hero_imagen {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: 300px;
+    aspect-ratio: 16 / 10;
+    padding: 10px;
+  }
+
+  .detalle_software_descripcion {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .detalle_software_descripcion p {
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+  }
+  
+  /* Galerías de proyectos de Ingeniría de software */
+  .detalle_software_galeria {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "titulo"
+        "descripcion"
+        "visual"
+        "informacion"
+        "controles";
+    gap: 20px;
+    padding: 38px 0;
+  }
+
+  .detalle_software_galeria h2 {
+    font-size: clamp(28px, 7vw, 36px);
+  }
+
+  .detalle_software_galeria_descripcion {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .detalle_software_marco {
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .detalle_software_monitor {
+    width: 100%;
+  }
+
+  .detalle_software_monitor_pantalla {
+    padding: 5px;
+    border-width: 4px;
+    border-bottom-width: 7px;
+  }
+
+  .detalle_software_monitor_base {
+    height: 9px;
+  }
+
+  .detalle_software_monitor_base::after {
+    margin-top: 9px;
+    height: 4px;
+  }
+
+  .detalle_software_telefono {
+    width: clamp(145px, 48vw, 200px);
+  }
+
+  .detalle_software_imagen_info {
+    max-width: 100%;
+    margin-top: 0;
+  }
+
+  .detalle_software_imagen_info h3 {
+    font-size: 14px;
+  }
+
+  .detalle_software_imagen_info p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .detalle_software_controles {
+    gap: 18px;
+    padding-top: 15px;
+  }
+
+
 }

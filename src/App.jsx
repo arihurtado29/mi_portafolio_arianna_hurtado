@@ -3,6 +3,8 @@ import Navbar from './components/Navbar'
 import { useEffect, useState } from 'react'
 import { proyectosData } from './data/proyectosData'
 import { ProyectoDetalle } from './pages/ProyectoDetalle'
+import { proyectosSoftwareData } from './data/proyectosSoftwareData'
+import { ProyectosSoftwareDetalle } from './pages/ProyectosSoftwareDetalle'
 
 /**
  * Recupera el identificador del proyecto solicitado mediante el parámetro "proyecto" de la URL.
@@ -14,11 +16,14 @@ const obtenerProyectoDeURL = () => {
   const parametros = new URLSearchParams(window.location.search)
   const proyecto = parametros.get('proyecto')
 
-  if (proyecto && Object.prototype.hasOwnProperty.call(proyectosData, proyecto)) {
-    return proyecto
-  }
+  // Comprueba si el proyecto pertenece a alguna de las dos categorías.
+  const existeEnDatos = proyecto &&
+    (
+      Object.prototype.hasOwnProperty.call(proyectosData, proyecto) ||
+      Object.prototype.hasOwnProperty.call(proyectosSoftwareData, proyecto)
+    )
 
-  return null
+  return existeEnDatos ? proyecto : null
 }
 
 /**
@@ -93,13 +98,23 @@ function App() {
         onNavegarDesdeDetalle={navegarDesdeDetalle}/>
       </header> 
       
-      {/* Renderiza el detalle del proyecto seleccionado */}
-      <ProyectoDetalle
-        proyecto={proyectosData[proyectoActivo]}
-        onVolver={cerrarProyecto}
-      />
-      </> 
-    );
+      {/* Muestra el componente correspondiente al tipo de proyectos */}
+      {proyectosSoftwareData[proyectoActivo] ? (
+
+        // Detalle de los proyectos de Ingeniería de Software
+        <ProyectosSoftwareDetalle
+          proyecto={proyectosSoftwareData[proyectoActivo]}
+          onVolver={cerrarProyecto}
+        />
+      ) : (
+        // Detalle de los proyectos de Análisis de Datos
+        <ProyectoDetalle
+          proyecto={proyectosData[proyectoActivo]}
+          onVolver={cerrarProyecto}
+        />
+      )}
+      </>
+    )
   }
 
   // Vista principal del portafolio
@@ -371,8 +386,166 @@ function App() {
         </section>
 
         {/* Proyectos complementarios de Ingeniería de Software */}
-        <section id='otros_proyectos'>
-          {/*Proyectos de Ingeniería de Software*/}
+        <section id='otros_proyectos' className='otros_proyectos'>
+          <div className='otros_proyectos_encabezado'>
+            <span className='otros_proyectos_etiqueta'>
+              OTROS PROYECTOS
+            </span>
+
+            <h2>Proyectos de ingeniería de software</h2>
+
+            <p>Una selección de proyectos en los que he aplicado conocimientos de diseño y desarrollo de software, creando interfaces y soluciones para diferentes necesidades.</p>
+          </div>
+
+          <div className='otros_proyectos_lista'>
+            {/* Proyecto 04: Maison Éclat */}
+            <article className='otro_proyecto_tarjeta otro_proyecto_principal'>
+              <div className='otro_proyecto_imagen'>
+                <img 
+                  src='/images/maison_portada.png'
+                  alt='Página web Maison Éclat'
+                />
+              </div>
+
+              <div className='otro_proyecto_contenido'>
+                <span className='otro_proyecto_categoria'>
+                  04 - DESARROLLO WEB · ACCESIBILIDAD
+                </span>
+
+                <h3>Maison Éclat</h3>
+
+                <div className='otro_proyecto_enlaces'>
+                  <a
+                    href='?proyecto=maison-eclat'
+                    className='otro_proyecto_enlace'
+                    onClick={(e) => {
+                      e.preventDefault()
+                      abrirProyecto('maison-eclat')
+                    }}>
+                    Ver proyecto
+                    <span>↗</span>
+                  </a>
+
+                  <a
+                    href='https://pagweb-accesibilidadcontenido.netlify.app/'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='otro_proyecto_enlace'
+                  >
+                    Ver sitio web
+                    <span>↗</span>
+                  </a>
+                </div>
+
+              </div>
+            </article>
+
+            {/* Proyecto 05: ControlLab */}
+            <article className='otro_proyecto_tarjeta otro_proyecto_secundario'>
+              <div className='otro_proyecto_imagen'>
+                <img
+                  src='/images/ControlLab_portada.png'
+                  alt='Sistema de gestión de laboratorio ControlLab'
+                />
+              </div>
+                
+              <div className='otro_proyecto_contenido'>
+                <span className='otro_proyecto_categoria'>
+                  05 - DESARROLLO DE SOFTWARE · CRUD · BASES DE DATOS
+                </span>
+                
+                <h3>ControlLab</h3>
+                
+                <a
+                  href='?proyecto=controllab'
+                  className='otro_proyecto_enlace'
+                  onClick={(e) => {
+                    e.preventDefault()
+                    abrirProyecto('controllab')
+                  }}>
+                  Ver proyecto
+                  <span>↗</span>
+                </a>
+              </div>
+            </article>
+
+            {/* Proyecto 06: MARCA */}
+            <article className='otro_proyecto_tarjeta otro_proyecto_secundario'>
+              <div className='otro_proyecto_imagen'>
+                <img
+                  src='/images/MARCA_portada.png'
+                  alt='Página web adaptable MARCA'
+                />
+              </div>
+
+              <div className='otro_proyecto_contenido'>
+
+                <span className='otro_proyecto_categoria'>
+                  06 - DESARROLLO WEB · DISEÑO RESPONSIVE · MEJORAS DE ADAPTABILIDAD
+                </span>
+
+                <h3>MARCA</h3>
+
+                <div className='otro_proyecto_enlaces'>
+                  <a
+                    href='?proyecto=marca'
+                    className='otro_proyecto_enlace'
+                    onClick={(e) => {
+                      e.preventDefault()
+                      abrirProyecto('marca')
+                    }}>
+                    Ver proyecto
+                    <span>↗</span>
+                  </a>
+
+                  <a
+                    href='https://arihurtado29.github.io/PRACTICA_B1/practicaB4.html'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='otro_proyecto_enlace'
+                  >
+                    Ver sitio web
+                    <span>↗</span>
+                  </a>
+                </div>
+
+                {/* https://arihurtado29.github.io/PRACTICA_B1/practicaB4.html */}
+
+              </div>
+            </article>
+
+
+            {/* Proyecto 07: API Food */}
+            <article className='otro_proyecto_tarjeta otro_proyecto_principal'>
+
+              <div className='otro_proyecto_imagen'>
+                <img
+                  src='/images/APIFOOD_portada.png'
+                  alt='Diseño y desarrollo de la aplicación móvil API Food'
+                />
+              </div>
+
+              <div className='otro_proyecto_contenido'>
+                <span className='otro_proyecto_categoria'>
+                  07 - DISEÑO UI/UX · DESARROLLO MÓVIL · INTEGRACIÓN DE API
+                </span>
+
+                <h3>API Food</h3>
+
+                <a
+                    href='?proyecto=api-food'
+                    className='otro_proyecto_enlace'
+                    onClick={(e) => {
+                      e.preventDefault()
+                      abrirProyecto('api-food')
+                    }}>
+                    Ver proyecto
+                    <span>↗</span>
+                  </a>
+              </div>
+              </article>
+
+          </div>
         </section>
 
         {/* Logro destacado en Interacción Humano-Computadora */}

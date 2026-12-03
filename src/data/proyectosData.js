@@ -193,7 +193,7 @@ export const proyectosData = {
         imagenes: [
             {
                 titulo: 'Relación entre Edad y Progresión de la Diabetes',
-                src: '/images/regresion-diabetes.png',
+                src: '/images/grafica_diabetes.png',
                 pie: 'Figura 1. Distribución de los conjuntos de entrenamiento (80%) y prueba (20%), junto con la recta de regresión lineal simple que representa la relación entre la edad y la progresión de la enfermedad.',
             },
             {
