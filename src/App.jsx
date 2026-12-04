@@ -5,6 +5,7 @@ import { proyectosData } from './data/proyectosData'
 import { ProyectoDetalle } from './pages/ProyectoDetalle'
 import { proyectosSoftwareData } from './data/proyectosSoftwareData'
 import { ProyectosSoftwareDetalle } from './pages/ProyectosSoftwareDetalle'
+import Footer from './components/Footer';
 
 /**
  * Recupera el identificador del proyecto solicitado mediante el parámetro "proyecto" de la URL.
@@ -113,6 +114,8 @@ function App() {
           onVolver={cerrarProyecto}
         />
       )}
+
+      <Footer />
       </>
     )
   }
@@ -548,31 +551,603 @@ function App() {
           </div>
         </section>
 
-        {/* Logro destacado en Interacción Humano-Computadora */}
-        <section id='logro'>
-          {/*Logro destacado de Interacción Humano-Computadora */}
+          
+        {/* Concursos y reconocimientos */}
+        <section id='logro' className='logro'>
+
+          {/* Encabezado de la sección */}
+          <div className='logro_encabezado'>
+            <p className='logro_etiqueta'>CONCURSOS Y RECONOCIMIENTOS</p>
+            <h2>Segundo lugar · CLIHC 2026</h2>
+            <p>
+              Student Design Competition · XII Latin American Conference on Human-Computer Interaction.
+            </p>
+            <span>Oaxaca de Juárez, México · 27–29 de mayo de 2026</span>
+          </div>
+
+          {/* Reconocimiento obtenido */}
+          <div className='logro_reconocimiento'>
+            <div className='logro_reconocimiento-contenido'>
+              <span>SEGUNDO LUGAR</span>
+              <h3>Student Design Competition</h3>
+              <p>
+                Distinción otorgada por la creatividad, innovación y aplicación de principios de diseño centrado en el usuario en el desarrollo de CareBites.
+              </p>
+            </div>
+
+            <div className='logro_reconocimiento-imagen'>
+              <img
+                src='/images/reconocimiento.jpeg'
+                alt='Certificado de Segundo Lugar en Student Design Competition - CLIHC 2026'
+              />
+            </div>
+          </div>
+
+          {/* Presentación del proyecto */}
+          <div className='logro_proyecto'>
+            <div className='logro_proyecto-encabezado'>
+              <span>PROYECTO RECONOCIDO</span>
+              <h3>CareBites</h3>
+              <h4>Plataforma Digital para la Reducción del Desperdicio Alimentario</h4>
+            </div>
+
+            <p>
+              CareBites es una propuesta digital cuyo objetivo es reducir
+              el desperdicio alimentario mediante la conexión entre
+              negocios que cuentan con excedentes de alimentos y personas
+              u organizaciones que los necesitan. La plataforma permite
+              aprovechar estos alimentos mediante opciones de donación
+              y adquisición a bajo costo.
+            </p>
+
+            <div className='logro_ods'>
+              <span>ODS 2 · Hambre Cero</span>
+              <span>ODS 12 · Producción y Consumo Responsables</span>
+            </div>
+          </div>
+
+          {/* Proceso de desarrollo */}
+          <div className='logro_proceso'>
+            <div className='logro_subtitulo'>
+              <span>PROCESO DE DESARROLLO</span>
+              <h3>Del problema a la propuesta</h3>
+            </div>
+
+            <p>
+              El proyecto se desarrolló mediante la metodología
+              Design Thinking, considerando las necesidades de donantes,
+              beneficiarios individuales y beneficiarios colectivos.
+            </p>
+
+            <div className='logro_proceso-datos'>
+              <div>
+                <strong>52</strong>
+                <span>Estudiantes encuestados</span>
+              </div>
+
+              <div>
+                <strong>4</strong>
+                <span>Organizaciones entrevistadas</span>
+              </div>
+
+              <div>
+                <strong>3</strong>
+                <span>Etapas de prototipado</span>
+              </div>
+            </div>
+
+            <p>
+              El proceso incluyó investigación con usuarios, identificación
+              de necesidades, ideación, desarrollo de prototipos iterativos
+              y evaluación de usabilidad.
+            </p>
+          </div>
+
+          {/* Evaluación y resultados */}
+          <div className='logro_resultados'>
+            <div className='logro_subtitulo'>
+              <span>EVALUACIÓN DEL PROTOTIPO</span>
+              <h3>Pruebas de usabilidad</h3>
+            </div>
+
+            <div className='logro_resultados-destacado'>
+              <strong>20</strong>
+              <span>Participantes en las pruebas de usabilidad</span>
+            </div>
+
+            <div className='logro_perfiles'>
+              <div>
+                <strong>10</strong>
+                <span>Beneficiarios individuales</span>
+              </div>
+
+              <div>
+                <strong>5</strong>
+                <span>Beneficiarios colectivos</span>
+              </div>
+
+              <div>
+                <strong>5</strong>
+                <span>Donantes (negocios)</span>
+              </div>
+            </div>
+
+            <p>
+              Las pruebas permitieron identificar oportunidades de mejora
+              relacionadas con la claridad de la interfaz, el inicio de
+              sesión y la visibilidad de las opciones para editar publicaciones.
+            </p>
+          </div>
+
+          {/* Galería del proyecto y del concurso */}
+          <div className='logro_galeria'>
+            <div className='logro_subtitulo'>
+              <span>EXPERIENCIA Y PARTICIPACIÓN</span>
+              <h3>El proyecto en imágenes</h3>
+            </div>
+
+
+            <div className='logro_galeria-evento'>
+              <figure>
+                <img
+                  src='/images/poster.jpeg'
+                  alt='Póster científico de CareBites presentado en CLIHC 2026'
+                />
+                <figcaption>Póster científico con la metodología Design Thinking y resultados de evaluación.</figcaption>
+              </figure>
+
+              <figure>
+                <img
+                  src='/images/poster_equipo.jpeg'
+                  alt='Equipo de investigación y asesora junto al póster científico de CareBites'
+                />
+                <figcaption>Equipo de autoras junto a nuestra asesora en la sesión de pósteres en Oaxaca.</figcaption>
+              </figure>
+
+              <figure>
+                <img
+                  src='/images/presentacion.jpeg'
+                  alt='Exposición oral del proyecto CareBites durante la competencia de diseño'
+                />
+                <figcaption>Presentación de perfiles de usuario y propuesta de valor ante el jurado.</figcaption>
+              </figure>
+
+              <figure>
+                <img
+                  src='/images/presentacion2.jpeg'
+                  alt='Equipo presentando CareBites en el escenario principal de CLIHC 2026'
+                />
+                <figcaption>Participación en la final de la Student Design Competition en CLIHC 2026.</figcaption>
+              </figure>
+            </div>
+
+            <div className='logro_galeria-interfaz'>
+              <h4>Diseño de la interfaz móvil</h4>
+
+              <div className='logro_galeria-pantallas'>
+                <figure>
+                  <img
+                    src='/images/pantalla1.jpeg'
+                    alt='Pantalla de detalle y reserva de producto en CareBites'
+                  />
+                  <figcaption>Detalle y reserva de producto con disponibilidad, horario y alérgenos.</figcaption>
+                </figure>
+
+                <figure>
+                  <img
+                    src='/images/pantalla2.jpeg'
+                    alt='Pantalla de carrito de alimentos en CareBites'
+                  />
+                  <figcaption>Carrito con combinación de alimentos en donación y a bajo costo.</figcaption>
+                </figure>
+
+                <figure>
+                  <img
+                    src='/images/pantalla3.jpeg'
+                    alt='Pantalla para completar orden y puntos de recolección en CareBites'
+                  />
+                  <figcaption>Selección de método de pago y resumen por punto de recolección.</figcaption>
+                </figure>
+
+                <figure>
+                  <img
+                    src='/images/pantalla4.jpeg'
+                    alt='Pantalla de seguimiento de solicitud y ruta de recolección en CareBites'
+                  />
+                  <figcaption>Seguimiento activo de solicitud con temporizador y progreso de entrega.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          {/* Autoras y asesoría */}
+          <div className='logro_equipo'>
+            <div className='logro_subtitulo'>
+              <h3>Equipo de trabajo</h3>
+            </div>
+
+            <p>
+              <strong>Autoras:</strong> Bárbara Daria Rivera-Anguiano,
+              Arianna Monserratt Hurtado-Ramos y Fernanda Nataly
+              Iglesias-Rincón.
+            </p>
+
+            <p>
+              <strong>Asesora:</strong> Silvia Berenice Fajardo-Flores.
+            </p>
+
+            <p>
+              <strong>Institución:</strong> Facultad de Telemática,
+              Universidad de Colima.
+            </p>
+          </div>
+
         </section>
+
 
         {/* Habilidades técnicas y profesionales */}
-        <section id='habilidades'>
-          {/* Habilidades*/}
+        <section id='habilidades' className='habilidades'>
+
+          {/* Encabezado */}
+          <div className='habilidades_encabezado'>
+            <p className='habilidades_etiqueta'>HABILIDADES Y CONOCIMIENTOS</p>
+            <h2>Herramientas para crear, analizar y resolver.</h2>
+            <p>
+              Tecnologías y herramientas que he utilizado en proyectos
+              académicos, de desarrollo e investigación, y que continúo
+              fortaleciendo a lo largo de mi formación profesional.
+            </p>
+          </div>
+
+          {/* Habilidades técnicas */}
+          <div className='habilidades_contenedor'>
+
+            {/* Lenguajes de programación */}
+            <article className='habilidad_tarjeta habilidad_principal'>
+              <span className='habilidad_numero'>01 / PROGRAMACIÓN</span>
+              <h3>Lenguajes de programación</h3>
+              <div className='habilidad_etiquetas'>
+                <span>JavaScript</span>
+                <span>TypeScript</span>
+                <span>Python</span>
+                <span>C++</span>
+                <span>Kotlin</span>
+                <span>C#</span>
+                <span>SQL</span>
+              </div>
+            </article>
+
+            {/* Desarrollo web */}
+            <article className='habilidad_tarjeta'>
+              <span className='habilidad_numero'>02 / DESARROLLO</span>
+              <h3>Desarrollo web</h3>
+              <div className='habilidad_etiquetas'>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>React</span>
+                <span>Bootstrap</span>
+                <span>Blazor</span>
+              </div>
+            </article>
+
+            {/* Desarrollo móvil */}
+            <article className='habilidad_tarjeta'>
+              <span className='habilidad_numero'>03 / APLICACIONES</span>
+              <h3>Desarrollo móvil</h3>
+              <div className='habilidad_etiquetas'>
+                <span>Android Studio</span>
+                <span>Kotlin</span>
+                <span>Jetpack Compose</span>
+              </div>
+            </article>
+
+            {/* Frameworks y tecnologías */}
+            <article className='habilidad_tarjeta'>
+              <span className='habilidad_numero'>04 / TECNOLOGÍAS</span>
+              <h3>Frameworks y librerías</h3>
+              <div className='habilidad_etiquetas'>
+                <span>.NET</span>
+                <span>Entity Framework Core</span>
+                <span>Retrofit</span>
+                <span>Gson</span>
+              </div>
+            </article>
+
+            {/* Análisis de datos */}
+            <article className='habilidad_tarjeta'>
+              <span className='habilidad_numero'>05 / ANÁLISIS</span>
+              <h3>Análisis de datos</h3>
+              <div className='habilidad_etiquetas'>
+                <span>Python</span>
+                <span>Pandas</span>
+                <span>NumPy</span>
+                <span>Matplotlib</span>
+                <span>Scikit-learn</span>
+                <span>Jupyter Notebook</span>
+              </div>
+            </article>
+
+            {/* Herramientas de análisis y visualización */}
+            <article className='habilidad_tarjeta'>
+              <span className='habilidad_numero'>06 / VISUALIZACIÓN</span>
+              <h3>Herramientas de análisis</h3>
+              <div className='habilidad_etiquetas'>
+                <span>Excel</span>
+                <span>Power BI</span>
+              </div>
+            </article>
+
+            {/* Bases de datos y herramientas de diseño y desarrollo */}
+            <article className='habilidad_tarjeta'>
+              <span className='habilidad_numero'>07 / ENTORNO DE TRABAJO</span>
+              <h3>Bases de datos y herramientas</h3>
+              <div className='habilidad_etiquetas'>
+                <span>SQL Server</span>
+                <span>Git</span>
+                <span>GitHub</span>
+                <span>Figma</span>
+                <span>Visual Studio Code</span>
+                <span>Jupyter Notebook</span>
+                <span>Figma</span>
+              </div>
+            </article>
+
+          </div>
+
+          {/* Habilidades profesionales e idiomas */}
+          <div className='habilidades_complementarias'>
+
+            <div className='habilidades_profesionales'>
+              <span className='habilidad_numero'>08 / FORMA DE TRABAJO</span>
+              <h3>Habilidades profesionales</h3>
+              <div className='habilidad_etiquetas'>
+                <span>Trabajo en equipo</span>
+                <span>Comunicación</span>
+                <span>Resolución de problemas</span>
+              </div>
+            </div>
+
+            <div className='habilidades_idiomas'>
+              <span className='habilidad_numero'>09 / IDIOMAS</span>
+              <h3>Idiomas</h3>
+              <p>Español <span>· Nativo</span></p>
+              <p>Inglés <span>· A2</span></p>
+            </div>
+
+          </div>
         </section>
+
 
         {/* Formación académica y certificaciones */}
-        <section id='educacion'>
-          {/* Educación y certificaciones*/}
+        <section id='educacion' className='educacion'>
+
+          {/* Encabezado */}
+          <div className='educacion_encabezado'>
+            <p className='educacion_etiqueta'>MI FORMACIÓN</p>
+
+            <h2>
+              Aprendizaje que construye mi camino profesional.
+            </h2>
+
+            <p>
+              Mi formación en Ingeniería de Software se complementa
+              con cursos y experiencias de aprendizaje que me permiten
+              ampliar mis conocimientos y desarrollar nuevas habilidades.
+            </p>
+          </div>
+
+          {/* Formación académica */}
+          <div className='educacion_principal'>
+
+            <div className='educacion_principal_encabezado'>
+              <span className='educacion_numero'>
+                01 / FORMACIÓN ACADÉMICA
+              </span>
+
+              <span className='educacion_estado'>
+                En curso
+              </span>
+            </div>
+
+            <div className='educacion_principal_contenido'>
+              <div>
+                <h3>Ingeniería de Software</h3>
+
+                <p className='educacion_institucion'>
+                  Universidad de Colima
+                </p>
+
+                <p className='educacion_facultad'>
+                  Facultad de Telemática
+                </p>
+              </div>
+
+              <div className='educacion_periodo'>
+                <span>2023 — 2027</span>
+                <p>Licenciatura</p>
+              </div>
+            </div>
+
+            <div className='educacion_principal_pie'>
+              <span>EGRESO PREVISTO 2027</span>
+            </div>
+
+          </div>
+
+          {/* Formación complementaria */}
+          <div className='educacion_complementaria'>
+
+            <div className='educacion_complementaria_encabezado'>
+              <span className='educacion_numero'>
+                02 / FORMACIÓN COMPLEMENTARIA
+              </span>
+
+              <h3>Cursos y conocimientos en desarrollo.</h3>
+            </div>
+
+            <div className='educacion_cursos'>
+
+              {/* Excel */}
+              <article className='educacion_curso'>
+                <span className='educacion_curso_numero'>01</span>
+
+                <div className='educacion_curso_contenido'>
+                  <h4>Excel intermedio-avanzado</h4>
+
+                  <p>Santander Open Academy</p>
+
+                  <span>Septiembre 2026</span>
+                </div>
+              </article>
+
+              {/* Power BI */}
+              <article className='educacion_curso'>
+                <span className='educacion_curso_numero'>02</span>
+
+                <div className='educacion_curso_contenido'>
+                  <h4>Power BI + AI</h4>
+
+                  <p>DAXUS LATAM</p>
+
+                  <span>Abril 2026 · 8 horas</span>
+                </div>
+              </article>
+
+              {/* Tecnolochicas */}
+              <article className='educacion_curso'>
+                <span className='educacion_curso_numero'>03</span>
+
+                <div className='educacion_curso_contenido'>
+                  <h4>Tecnolochicas PRO Ciencia de Datos 2</h4>
+
+                  <p>Fundación Televisa · Tecnolochicas PRO</p>
+
+                  <span>Septiembre 2026</span>
+                </div>
+              </article>
+
+            </div>
+
+          </div>
+
         </section>
 
+
+        
         {/* Información de contacto */}
-        <section id='contacto'>
-          {/* Información de contacto*/}
-        </section> 
+        <section id='contacto' className='contacto'>
+
+          {/* Encabezado */}
+          <div className='contacto_encabezado'>
+
+            <p className='contacto_etiqueta'>
+              INFORMACIÓN DE CONTACTO
+            </p>
+
+            <h2>Contacto</h2>
+
+            <p>
+              Si deseas conocer más sobre mi perfil profesional,
+              mis proyectos o tienes alguna oportunidad relacionada
+              con mi formación, puedes contactarme a través de los
+              siguientes medios.
+            </p>
+
+          </div>
+
+          {/* Contenido principal */}
+          <div className='contacto_contenedor'>
+
+            {/* Presentación */}
+            <div className='contacto_mensaje'>
+
+              <span className='contacto_numero'>
+                DISPONIBILIDAD PROFESIONAL
+              </span>
+
+              <h3>Información profesional</h3>
+
+              <p>
+                Estudiante de Ingeniería de Software interesada en
+                oportunidades de prácticas profesionales y posiciones
+                junior en análisis de datos y áreas relacionadas con
+                el desarrollo de software.
+              </p>
+
+              <a
+                href='mailto:arianna.hurtado.r@gmail.com'
+                className='contacto_boton'
+              >
+                Enviar correo electrónico
+                <span>↗</span>
+              </a>
+
+            </div>
+
+            {/* Medios de contacto */}
+            <div className='contacto_datos'>
+
+              <div className='contacto_dato'>
+                <span className='contacto_dato_etiqueta'>
+                  CORREO ELECTRÓNICO
+                </span>
+
+                <a href='mailto:arianna.hurtado.r@gmail.com'>
+                  arianna.hurtado.r@gmail.com
+                </a>
+              </div>
+
+              <div className='contacto_dato'>
+                <span className='contacto_dato_etiqueta'>
+                  TELÉFONO
+                </span>
+
+                <a href='tel:+523151106744'>
+                  315-110-6744
+                </a>
+              </div>
+
+              <div className='contacto_dato'>
+                <span className='contacto_dato_etiqueta'>
+                  LINKEDIN
+                </span>
+
+                <a
+                  href='https://www.linkedin.com/in/ari-hurtado'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                >
+                  linkedin.com/in/ari-hurtado
+                  <span>↗</span>
+                </a>
+              </div>
+
+              <div className='contacto_dato'>
+                <span className='contacto_dato_etiqueta'>
+                  GITHUB
+                </span>
+
+                <a
+                  href='https://github.com/arihurtado29'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                >
+                  github.com/arihurtado29
+                  <span>↗</span>
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+ 
       </main>
 
       {/* Pie de página del portafolio */}
-      <footer>
-        {/* Pie de página*/}
-      </footer>
+      <Footer />
+
     </>
   )
 }

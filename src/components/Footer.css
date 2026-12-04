@@ -1,0 +1,191 @@
+
+/* =========================================
+   FOOTER — PIE DE PÁGINA
+========================================= */
+
+.footer {
+  width: 100%;
+  padding: 65px max(30px, calc((100% - 1200px) / 2)) 24px;
+  background-color: var(--color-cafe-oscuro);
+  color: var(--color-fondo);
+}
+
+/* Contenedor principal */
+
+.footer_contenedor {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: 55px;
+  padding-bottom: 48px;
+}
+
+/* Identidad */
+
+.footer_identidad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer_marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(250, 247, 240, 0.4);
+  border-radius: 50%;
+  color: var(--color-fondo);
+  font-family: var(--fuente-titulos);
+  font-size: 18px;
+  text-decoration: none;
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.footer_marca:hover {
+  background-color: var(--color-fondo);
+  border-color: var(--color-fondo);
+  color: var(--color-cafe-oscuro);
+}
+
+.footer_identidad p {
+  max-width: 300px;
+  margin: 0 0 7px;
+  color: var(--color-fondo);
+  font-family: var(--fuente-titulos);
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.footer_identidad span {
+  color: rgba(250, 247, 240, 0.65);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Títulos de navegación y perfiles */
+
+.footer_titulo {
+  display: block;
+  margin-bottom: 21px;
+  color: var(--color-arena);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+}
+
+/* Navegación y perfiles */
+
+.footer_navegacion,
+.footer_perfiles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer_navegacion a,
+.footer_perfiles a {
+  display: inline-block;
+  margin-bottom: 11px;
+  color: rgba(250, 247, 240, 0.85);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.25s ease,
+              transform 0.25s ease;
+}
+
+.footer_navegacion a:hover,
+.footer_perfiles a:hover {
+  color: var(--color-arena);
+  transform: translateX(3px);
+}
+
+/* Créditos inferiores */
+
+.footer_pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(250, 247, 240, 0.18);
+}
+
+.footer_pie p {
+  margin: 0;
+  color: rgba(250, 247, 240, 0.6);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE — TABLETAS Y MÓVILES
+========================================= */
+
+@media (max-width: 760px) {
+
+  .footer {
+    padding: 45px 24px 22px;
+  }
+
+  .footer_contenedor {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 35px;
+    padding-bottom: 35px;
+  }
+
+  /* Identidad ocupa todo el ancho */
+
+  .footer_identidad {
+    grid-column: 1 / -1;
+  }
+
+  .footer_marca {
+    width: 43px;
+    height: 43px;
+    margin-bottom: 16px;
+    font-size: 17px;
+  }
+
+  .footer_identidad p {
+    max-width: 100%;
+    font-size: 19px;
+  }
+
+  .footer_identidad span {
+    font-size: 12px;
+  }
+
+  /* Columnas inferiores */
+
+  .footer_titulo {
+    margin-bottom: 17px;
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+
+  .footer_navegacion a,
+  .footer_perfiles a {
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+
+  /* Créditos */
+
+  .footer_pie {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding-top: 17px;
+  }
+
+  .footer_pie p {
+    font-size: 10px;
+  }
+}
