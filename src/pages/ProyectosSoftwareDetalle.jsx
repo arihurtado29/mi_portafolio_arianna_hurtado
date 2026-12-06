@@ -13,9 +13,8 @@ export function ProyectosSoftwareDetalle({ proyecto, onVolver }) {
     // Guarda la imagen activa de cada galería.
     const [imagenesActivas, setImagenesActivas] = useState({});
 
-    // Desplaza la página al inicio cuando cambia el proyecto.
+    // Reinicia las galerías cuando cambia el proyecto.
     useEffect(() => {
-        window.scrollTo(0, 0);
         setImagenesActivas({});
     }, [proyecto]);
 

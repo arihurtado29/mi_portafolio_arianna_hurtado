@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React from "react";
 
 /**
  * Componente encargado de mostrar la vista de detalle de un proyecto.
@@ -10,10 +10,6 @@ import React, {useEffect} from "react";
 
 
 export function ProyectoDetalle({ proyecto, onVolver }) {
-    // Desplaza la página al inicio cada vez que cambia el proyecto seleccionado
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, [proyecto]);
 
     // Evita renderizar el componente cuando no se proporciona información del proyecto
     if (!proyecto) return null;

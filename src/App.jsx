@@ -1,6 +1,6 @@
 import './App.css'
 import Navbar from './components/Navbar'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import { proyectosData } from './data/proyectosData'
 import { ProyectoDetalle } from './pages/ProyectoDetalle'
 import { proyectosSoftwareData } from './data/proyectosSoftwareData'
@@ -36,30 +36,111 @@ const obtenerProyectoDeURL = () => {
 function App() {
   // Estado que identifica el proyecto activo. Recupera desde la URL el proyecto que se estaba consultando o utiliza null para mostrar la vista principal del portafolio
   const [proyectoActivo, setProyectoActivo] = useState(obtenerProyectoDeURL)
+  
+  // Guarda la posición de desplazamiento antes de abrir un proyecto.
+  const posicionScrollAnterior = useRef(null)
+
+  // Guarda la sección a la que debe regresar la persona.
+  const seccionRegreso = useRef(null)
+
+  // Indica cuándo se debe iniciar un detalle desde arriba.
+  const desplazarDetalleAlInicio = useRef(false)
+
+  // Desplaza al inicio únicamente cuando se abre un proyecto desde una tarjeta.
+  useLayoutEffect(() => {
+    if (proyectoActivo && desplazarDetalleAlInicio.current) {
+
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant'
+      })
+
+      desplazarDetalleAlInicio.current = false
+    }
+  }, [proyectoActivo])
+
+  // Sincroniza la vista del portafolio con las flechas Atrás y Adelante.
+  useEffect(() => {
+
+    const manejarCambioHistorial = () => {
+
+      // Comprueba qué proyecto corresponde a la URL actual.
+      const proyectoEnURL = obtenerProyectoDeURL()
+
+      // Actualiza la vista según el historial del navegador.
+      setProyectoActivo(proyectoEnURL)
+
+    }
+
+    // Escucha los cambios del historial.
+    window.addEventListener('popstate', manejarCambioHistorial)
+
+    return () => {
+      window.removeEventListener('popstate', manejarCambioHistorial)
+    }
+
+  }, [])
 
   // Abre el detalle de un proyecto y actualiza la URL del navegador.
-  // El identificador del proyecto se guarda como parámetro para permitir recuperar la vista cuando se recargue la aplicación
   const abrirProyecto = (idProyecto) => {
+    // Guarda la posición actual antes de abrir el proyecto.
+    posicionScrollAnterior.current = window.scrollY
+
+    // Identifica desde qué sección se abrió el proyecto.
+    seccionRegreso.current = Object.prototype.hasOwnProperty.call(
+      proyectosSoftwareData,
+      idProyecto
+    )
+      ? 'otros_proyectos'
+      : 'proyectos'
+
     const nuevaURL = new URL(window.location.href)
 
     nuevaURL.searchParams.set('proyecto', idProyecto)
 
-    // Registra la navegación en el historial del navegador
+    // Registra la navegación en el historial del navegador.
     window.history.pushState({}, '', nuevaURL)
 
-    // Actualiza el estado para mostrar el detalle seleccionado
+    // Actualiza el estado para mostrar el detalle seleccionado.
+    desplazarDetalleAlInicio.current = true
     setProyectoActivo(idProyecto)
   }
 
   // Cierra el detalle del proyecto y regresa a la vista principal. también elimina el parámetro del proyecto de la URL
   const cerrarProyecto = () => {
+
+    // Si el proyecto se abrió desde una tarjeta del portafolio, regresa a la entrada anterior del historial.
+    if (posicionScrollAnterior.current !== null) {
+      window.history.back()
+      return
+    }
+
+    // Si el proyecto se abrió directamente mediante su URL, identifica la sección correspondiente.
+    const destino = seccionRegreso.current ||
+      (Object.prototype.hasOwnProperty.call(proyectosSoftwareData, proyectoActivo)
+        ? 'otros_proyectos'
+        : 'proyectos')
+
     const nuevaURL = new URL(window.location.href)
 
+    // Elimina el identificador del proyecto.
     nuevaURL.searchParams.delete('proyecto')
-    // Registra el regreso a la página principal en el historial
-    window.history.pushState({}, '', nuevaURL)
-    // Restablece el estado para mostrar el portafolio completo
+
+    // Actualiza la URL sin crear una nueva entrada en el historial.
+    window.history.replaceState({}, '', nuevaURL)
+
+    // Regresa a la vista principal.
     setProyectoActivo(null)
+
+    // Desplaza la página hasta la categoría correspondiente.
+    setTimeout(() => {
+      document.getElementById(destino)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      })
+    }, 100)
+
   }
 
   // Función para navegar desde el detalle de un proyecto hacia una sección del portafolio.
@@ -115,7 +196,10 @@ function App() {
         />
       )}
 
-      <Footer />
+        <Footer
+          enDetalle={true}
+          onNavegarDesdeDetalle={navegarDesdeDetalle}
+        />
       </>
     )
   }
@@ -775,11 +859,6 @@ function App() {
             <p>
               <strong>Asesora:</strong> Silvia Berenice Fajardo-Flores.
             </p>
-
-            <p>
-              <strong>Institución:</strong> Facultad de Telemática,
-              Universidad de Colima.
-            </p>
           </div>
 
         </section>
@@ -1009,7 +1088,7 @@ function App() {
 
                   <p>DAXUS LATAM</p>
 
-                  <span>Abril 2026 · 8 horas</span>
+                  <span>Abril 2026</span>
                 </div>
               </article>
 
